@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transition Effects</title>
+    <style>
+        div {
+            width: 94px;
+            height: 115px;
+            background-image: url('em.jpg');
+            background-size: cover;
+            background-position: center;
+            transition: width 1s, height 1s, transform 1s;
+        }
+
+        div:hover {
+            width: 1000px;
+            height: 1500px;
+            transform: rotate(360deg);
+        }
+    </style>
+</head>
+<body>
+    <h1>Transition Effects</h1>
+    <p>Move your mouse over the image</p>
+    <div></div>
+</body>
+</html>

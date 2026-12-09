@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+/* HEADER AND FOOTER */
+header, footer {
+  background: #238B45;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  border-radius: 25px;
+}
+
+header img {
+  width: 200px;
+  height: 250px;
+}
+
+/* TOP NAVIGATION */
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #005A32;
+}
+
+li {
+  float: left;
+}
+
+li a, .dropbtn {
+  display: inline-block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+  background-color: lightgreen;
+}
+
+/* FOOTER */
+footer {
+  background:#238B45;
+  color: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 5px;
+  gap: 15px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.member img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 25px;
+  border: 3px solid white;
+}
+
+.member p {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* DROPDOWN MENU */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: yellow;
+  min-width: 180px;
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: red;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.dropdown-content a:hover {
+  background-color: lightgreen;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  align-items: stretch;
+  min-height: 400px;
+  background: white;
+}
+
+/* SIDEBAR */
+nav.sidebar {
+  width: 200px;
+  background: #e6e6e6;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+nav.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav.sidebar li {
+  float: none;
+  margin-bottom: 12px;
+}
+
+nav.sidebar a {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav.sidebar a:hover {
+  background-color: lightgreen;
+}
+
+/* MAIN CONTENT */
+main#content {
+  flex: 1;
+  padding: 20px;
+  background: #f8f8f8;
+  overflow-y: auto;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 0;
+}
+
+/* TERM 1 PICTURES */
+.term1-pic {
+  width: 220px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 4px solid #001f99;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: inline-block;
+  margin: 15px;
+}
+
+/* MARQUEE BOX */
+.marquee-box {
+  background-color: #eef3ff;
+  border: 2px solid #001f99;
+  border-radius: 10px;
+  padding: 25px 15px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+marquee {
+  color: #001f99;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+/* GOODBYE DESIGN */
+.goodbye {
+  text-align: center;
+  padding: 50px 10px;
+}
+
+.goodbye h1 {
+  color: #0066cc;
+  font-size: 50px;
+}
+
+.goodbye p {
+  color: #001f99;
+  font-size: 20px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 600px) {
+
+  .container {
+    flex-direction: column;
+  }
+
+  nav.sidebar {
+    width: auto;
+  }
+
+  li {
+    float: none;
+  }
+
+  .term1-pic {
+    max-width: 90%;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+ <img src="sd.jpg" alt="Profile Picture">
+
+  <h2>SDIHS</h2>
+  <h4>Santo Domingo Integrated High School</h4>
+
+  <p>Batang Santo likas na mabait, matalino, at aktibo!</p>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul>
+
+  <li>
+    <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('Home')">Home</a>
+  </li>
+
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"
+       onclick="loadContent('term1')">Guide</a>
+
+    
+  </li>
+
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('content')">Content</a>
+
+    
+  </li>
+
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('Information')">Information</a>
+</li>
+
+    <div class="dropdown-content">
+      <a href="group.html">
+        About us
+      </a>
+    </div>
+  </li>
+
+ <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('Activities')">Activities</a>
+</li>
+
+    <div class="dropdown-content">
+      <a href="group.html">
+        About us
+      </a>
+    </div>
+  </li>
+
+<li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('Assessment')">Assessment</a>
+</li>
+
+    <div class="dropdown-content">
+      <a href="group.html">
+        About us
+      </a>
+    </div>
+  </li>
+
+<li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('Enrichment Activities')">Enrichment Activities</a>
+</li>
+
+    <div class="dropdown-content">
+      <a href="group.html">
+        About us
+      </a>
+    </div>
+  </li>
+
+  <li class="dropdown">
+    <a href="javascript:void(0)" class="dropbtn"onclick="loadContent('About')">About</a>
+</li>
+    <div class="dropdown-content">
+      <a href="group.html">
+        About us
+      </a>
+    </div>
+  </li>
+
+</ul>
+
+<!-- SIDEBAR AND MAIN CONTENT -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+
+    <ul>
+      <li><a onclick="loadContent('home')">Performance Standard</a></li>
+      <li><a onclick="loadContent('info1')">Content Standard</a></li>
+      <li><a onclick="loadContent('info2')">Learning Competency</a></li>
+      <li><a onclick="loadContent('info3')">References</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="content">
+
+    <h1>Grade 8</h1>
+    <p><strong>Tle-Industrial Arts</strong></p>
+    <p><strong>Third Term</strong></p>
+
+  </main>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <!-- FOOTER -->
+<footer>
+
+ <div class="member">
+    <img src="j.jpg">
+    <p>Aldrich Jhayke Martisano</p>
+  </div>
+
+  <div class="member">
+    <img src="h.jpg">
+    <p>Johan Zander Redondo</p>
+  </div>
+
+  <div class="member">
+    <img src="s.png">
+    <p>Santino Gumpal</p>
+  </div>
+
+</footer>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+function loadContent(section) {
+
+  const content = document.getElementById('content');
+
+
+
+  if (section === 'home') {
+
+    content.innerHTML = `
+     
+<h1>Performance Standard</h1>
+      <p>
+        The learners perform simple diagnostics and simple troubleshooting in industrial arts services.
+      </p>
+    `;
+
+  } else if (section === 'info1') {
+
+    content.innerHTML = `
+      <h1>Content Standard</h1>
+      <p>The learners demonstrate an understanding of the consumables and component parts in industrial arts services.</p>
+
+    
+    `;
+
+  } else if (section === 'info2') {
+
+    content.innerHTML = `
+      <h2>Industrial Arts</h2>
+      <p>Discuss the consumables of industrial arts service.</p>
+    `;
+} else if (section === 'Home') {
+
+    content.innerHTML = `
+      <h1>Grade 8</h1>
+    <p><strong>Tle-Industrial Arts</strong></p>
+    <p><strong>Third Term</strong></p>
+    `;
+
+  } else if (section === 'info3') {
+
+    content.innerHTML = `
+  <h1>Reference</h1>
+   
+<p>* Department of Education. (2023). MATATAG Curriculum: EPP/TLE (Grades 4‑10). August 2023.</p>
+
+<p>* Department of Education. (2025‑2026). Dynamic Learning Program – Grade 8 Q4 Learning Activity Sheets (LAS):</p>
+
+<p>* DepEd Santa Rosa City Learning Resource Portal. Consumables Learning Resource.</p>
+
+<p>* DeGarmo, E. P., Black, J. T., & Kohser, R. A. (2019). Materials and Processes in Manufacturing. John Wiley & Sons.</p>
+
+<p>* Bosch Automotive Handbook. (2021). Lubricants, Sealants, and Fluids in Automotive Applications (11th ed.).</p>
+
+<p>* SDIHS- SGC (for the logo picture)</p>
+
+     
+    `;
+  } else if (section === 'Information') {
+
+    content.innerHTML = `
+
+    
+
+
+    <h1>Information About Industrial Arts</h1>
+
+    <p>
+        Industrial Arts is an area of learning that focuses on developing the knowledge, skills, and understanding of different practical, hands on work involving the planning, making, repairing, and maintaining of buildings, machines, tools, equipment, and other useful products. It covers a wide variety of services such as construction, automotive and small engine, and electronics electrical services.<br><br>
+ 
+Through Industrial Arts, learners study how different materials, tools, consumables, components, and systems work. It teaches people how to safely build, install, troubleshoot, fix, and improve many things that we use in our everyday lives. Industrial Arts also helps us learn the proper use of consumable materials, the importance of following correct procedures, and the value of safety, quality, and resourcefulness when doing any kind of technical or practical work. This subject prepares students with basic skills that can be used for future careers, livelihood, and even simple home repairs.
+    </p>
+
+    <h2>Consumables in Industrial Arts Services</h2>
+
+    <h3>1. Construction Services</h3>
+
+    <p>
+        Construction services refer to the wide range of work, processes, and activities involved in planning, preparing, building, repairing, renovating, and maintaining different kinds of structures such as houses, buildings, bridges, roads, and other physical infrastructures. This service covers many important tasks including laying foundations, putting up walls, installing roofing, setting up plumbing systems, and finishing surfaces. It also makes use of various consumable materials like paint, cement, gravel, sand, lumber, electrodes, teflon tape, and sealants, which are used up during the building process. Construction services are very essential because they create safe, strong, and functional spaces where people can live, work, and carry out different daily activities.
+
+<p>* Paint- Liquid used to protect and color surfaces.
+
+    <p>* Electrode- Metal rod used in welding to join metal pieces.
+
+    <p>* Cutting/ Grinding Disc- Hard disc used to cut or smooth metal, stone, and concrete.
+
+    <p>* Teflon Tape- Thin tape wrapped around pipe threads to stop leaks.
+
+    <p>* Sealant- Sticky material that fills gaps to block water and air.
+
+    <p>* Cement- Fine powder mixed with sand and gravel to make concrete.
+
+    <p>* Steel, Gravel & Sand- Materials combined with cement to build strong concrete structures.
+
+    <p>* Wood Lumber- Cut wooden planks used in carpentry and building frames.
+
+    <p>* Joint and Elbow- Plumbing fittings that connect pipes and change water flow direction.
+
+    </p>
+
+    <h3>2. Electrical-Electronics Services</h3>
+
+    <p>
+        Electrical Electronic services deal with the installation, checking, repairing, upgrading, and maintenance of electrical wiring, circuits, and different electronic devices and components. Electrical services focus on the flow and distribution of electricity inside buildings, homes, and vehicles, while electronics services involve working with smaller electronic parts that control the function of gadgets and devices such as radios, televisions, and many more. People who do this kind of service use consumables like soldering lead, soldering paste, electrical wire, and electrical tape. These materials are important when connecting, fixing, and insulating circuits to make sure that electricity flows safely and correctly through every electronic or electrical device.
+
+    <p>* Soldering Lead- Soft metal used to fuse electronic components together.
+
+    <p>* Soldering Paste-Substance that helps solder flow smoothly for clean connections.
+
+    <p>* Wire- Thin metal strand that carries electricity in circuits.
+
+    <p>* Electrical Tape- Insulating tape that covers bare wires to prevent shocks.
+    </p>
+
+    <h3>3. Automotive and Small Engine Services</h3>
+
+    <p>
+        Automotive and small engine services include all kinds of work related to assembling, checking, repairing, maintaining, and improving vehicles as well as small engine-powered machines. Vehicles such as cars, motorcycles, and trucks, and small engines found in lawn mowers, generators, and other portable equipment need regular care to work properly. This service involves inspecting engine parts, replacing worn-out components, fixing brakes, steering systems, under chassis parts, and electrical systems of machines. It also uses consumables such as lubricants, coolant, gas, adhesives, and sealants that are consumed or changed regularly to keep engines running smoothly, prevent overheating, reduce friction, and extend the life of every machine.
+
+
+    <p>* Adhesive- Sticky glue used to bond materials together.
+
+    <p>* Sealant- Sticky material that fills gaps to block water and air.
+
+    <p>* Coolant- Liquid that keeps an engine from overheating.
+
+    <p>* Lubricant- Oily substance that reduces friction between moving machine parts.
+
+    <p>* Gas- A fuel used to power vehicles, small engines, and machines.
+
+    </p>
+
+    <h2>Conclusion</h2>
+
+    <p>
+        To sum it all up, Industrial Arts is a very important subject because it introduces us to the different practical services such as construction, automotive and small engine, and electronics electrical services. It helps us recognize the different components, systems, and consumable materials used in each service. Learning Industrial Arts does not only give us useful hands on skills, but it also teaches us the proper way to work safely, wisely, and creatively. These lessons are very valuable because we can use them in our daily lives, in doing simple home repairs, and even in preparing for future jobs and livelihood.
+
+
+    `;
+
+  } else if (section === 'term1') {
+
+    content.innerHTML = `
+      <h1>Guide Card</h1>
+      <h2>Welcome Grade 8 Learners!</h2>
+
+      
+<p>This SIM is designed to help you understand the different consumables used in Industrial Arts Services. Through various activities, you will learn about the materials and supplies needed in construction services, electronics-electrical services, and automotive and small engine services. These lessons will help improve your knowledge and skills in identifying and properly using consumables in each service area.
+Answer the following questions:</p>
+<p>What are consumables in industrial arts services?
+<p>What consumables are commonly used in construction services?
+<p>What consumables are needed in electronics-electrical services?
+<p>Why is it important to use the correct consumables for each job?
+<h2>Content</h2>
+<p>* Consumables in Industrial Arts Services
+<p>* Consumables are materials that are used up or transformed during work, they become part of the finished product or cannot be reused after the task.
+    `;
+ } else if (section === 'content') {
+
+    content.innerHTML = `
+      <h1>Content Parts</h1>
+<h2>CONSTRUCTION SERVICES</h2>
+ <p>
+      <p>* Paint
+
+    <p>* Electrode
+
+    <p>* Cutting/ Grinding Disc
+
+    <p>* Teflon Tape
+
+    <p>* Sealant
+
+    <p>* Cement 
+
+<p>* Steel, Gravel & Sand
+
+    <p>* Wood Lumber
+
+    <p>* Joint and Elbow
+<h2>ELECTRONICS-ELECTRICAL SERVICES</h2>
+<p>* Soldering Lead
+
+    <p>* Soldering Paste
+
+    <p>* Wire
+
+    <p>* Electrical Tape
+<h2>AUTOMOTIVE & SMALL ENGINE SERVICES</h2>
+
+    <p>* Adhesive 
+
+    <p>* Sealant
+
+    <p>* Coolant 
+
+    <p>* Lubricant 
+
+    <p>* Gas
+
+
+
+      </p>
+    `;
+
+  } else if (section === 'goodbye') {
+
+    content.innerHTML = `
+      <div class="goodbye">
+
+        <marquee scrollamount="3">
+          <h1>GOODBYE!</h1>
+        </marquee>
+
+      </div>
+    `;
+} else if (section === 'Activities') {
+
+    content.innerHTML = `
+<h2>ACTIVITY IN INDUSTRIAL ARTS</h2>
+
+<p><b>Topic:</b> Consumables in Industrial Arts Services</p>
+
+<p><b>Direction:</b> Read each question carefully. Choose the letter of the correct answer from the choices below. Write your answer on a separate sheet of paper.</p>
+
+<h3>Multiple Choice</h3>
+
+<p>1. Which of the following best describes consumables in industrial arts services?</p>
+<p>A. Tools that can be reused many times<br>
+B. Materials that are used up or transformed during work<br>
+C. Machine parts that last forever<br>
+D. Equipment that does not need replacement</p>
+
+<p>2. Which consumable is used in construction services to protect and decorate surfaces?</p>
+<p>A. Solder<br>
+B. Paint<br>
+C. Lubricant<br>
+D. Coolant</p>
+
+<p>3. What consumable is used in welding to join metals together?</p>
+<p>A. Electrode<br>
+B. Wire<br>
+C. Gas<br>
+D. Adhesive</p>
+
+<p>4. Which consumable helps prevent leaks in threaded pipe connections?</p>
+<p>A. Soldering paste<br>
+B. Teflon tape
+C. Electrical tape<br>
+D. Lubricant</p>
+
+<p>5. Which set of consumables belongs to electronics-electrical services?</p>
+<p>A. Paint, cement, and gravel<br>
+B. Soldering lead, wire, and electrical tape<br>
+C. Coolant, lubricant, and gas<br>
+D. Electrode, sealant, and adhesive</p>
+
+<p>6. What consumable is used to insulate and protect electrical connections?</p>
+<p>A. Teflon tape<br>
+B. Electrical tape<br>
+C. Sealant<br>
+D. Cement</p>
+
+<p>7. Which consumable is used in automotive services to reduce friction on moving parts?</p>
+<p>A. Coolant<br>
+B. Gas<br>
+C. Lubricant<br>
+D. Adhesive</p>
+
+<p>8. What consumable keeps an engine from overheating?</p>
+<p>A. Lubricant<br>
+B. Coolant<br>
+C. Gas<br>
+D. Sealant</p>
+
+<p>9. Which of the following is a consumable used as fuel for small engines?</p>
+<p>A. Gas<br>
+B. Coolant<br>
+C. Adhesive<br>
+D. Wire</p>
+
+<p>10. Why is it important to use the correct consumable for each task?</p>
+<p>A. To save money even if the work is poor quality<br>
+B. To ensure quality work, safety, and longer-lasting results<br>
+C. Because consumables are always free<br>
+D. Because it makes the work finish faster even if unsafe</p>
+
+     
+    `;
+} else if (section === 'Assessment') {
+
+    content.innerHTML = `
+  <h2>ASSESSMENT IN INDUSTRIAL ARTS</h2>
+
+<p><b>Topic:</b> Consumables in Industrial Arts Services</p>
+
+<p><b>Direction:</b> Read each statement carefully. Write TRUE if the statement is correct and FALSE if the statement is incorrect.</p>
+
+<p>1.Consumables are materials that are used up or transformed during work.</p>
+
+<p>2.Paint is used in automotive services to reduce engine friction.</p>
+
+<p>3.An electrode is a consumable used in welding to join metals.</p>
+
+<p>4.Teflon tape is used to prevent leaks in threaded pipe connections.</p>
+
+<p>5.Cement is used to insulate electrical wires from shock.</p>
+
+<p>6.Soldering lead is used to fuse electronic components together.</p>
+
+<p>7.Electrical tape protects and insulates electrical connections.</p>
+
+<p>8.Lubricant helps reduce friction between moving parts of an engine.</p>
+
+<p>9.Coolant is a consumable that makes a car go faster.</p>
+
+<p>10.Gas serves as fuel for small engines and vehicles.</p>
+
+<p>11.Wood lumber, gravel, and sand are consumables used in construction.</p>
+
+<p>12.Adhesive is used to prevent overheating in car engines.</p>
+
+<p>13.Cutting or grinding discs are used to cut and smooth metal materials.</p> 
+
+<p>14.Using the wrong consumable will always result in safe and high-quality work.</p>
+
+<p>15.Sealant is used to fill gaps and prevent water or air leaks.</p>
+
+     
+    `;
+} else if (section === 'Enrichment Activities') {
+
+    content.innerHTML = `
+  <h2>ENRICHMENT ACTIVITY IN INDUSTRIAL ARTS</h2>
+
+<p><b>Topic:</b> Consumables in Industrial Arts Services</p>
+
+<p><b>Direction:</b> Complete each sentence by writing the correct word or phrase on the blank. Choose your answers from the word bank.</p>
+
+<h3>Word Bank</h3>
+
+<table border="1">
+<tr>
+<td>Paint</td>
+<td>Electrical Tape</td>
+<td>Cement</td>
+</tr>
+<tr>
+<td>Electrode</td>
+<td>Gravel</td>
+<td>Cutting Disc</td>
+</tr>
+<tr>
+<td>Sealant</td>
+<td>Gas</td>
+<td>Soldering Lead</td>
+</tr>
+<tr>
+<td>Lubricant</td>
+<td>Coolant</td>
+<td>Teflon Tape</td>
+</tr>
+</table>
+
+<h3>Fill in the Blanks</h3>
+
+<p>1.__________ is used to decorate and protect the surfaces of buildings.</p>
+
+<p>2.A __________ is the consumable material used in welding to join metal pieces.</p>
+
+<p>3.__________ is wrapped around threaded pipes to prevent water leaks.</p>
+
+<p>4.__________ is mixed with sand and gravel to make concrete.</p>
+
+<p>5.__________ is melted to fuse electronic components onto circuit boards.</p>
+
+<p>6.__________ is used to insulate exposed electrical connections to avoid shocks.</p>
+
+<p>7.__________ reduces friction between the moving parts of an engine.</p>
+
+<p>8.__________ keeps the vehicle engine from overheating.</p>
+
+<p>9.__________ serves as fuel for small engines and automobiles.</p>
+
+<p>10.__________ is mixed with cement and sand to form strong concrete.</p>
+
+<p>11.A __________ is used to cut or smooth hard materials like metal.</p>
+
+<p>12.__________ fills gaps and seals surfaces against water and air.</p> 
+
+     
+    `;
+ } else if (section === 'About') {
+
+    content.innerHTML = `
+  <h1>We Are!</h1>
+    <p><strong>10-Makiling</strong></p>
+
+    <p><strong>Aldrich Jhayke Martisano</strong></p>
+    <a href="https://www.facebook.com/share/1AGQe4vWHg/">Facebook</a>
+
+    <p><strong>Johan Zander Redondo</strong></p>
+    <a href="https://www.facebook.com/share/1CK9CTrP9d/">Facebook</a>
+
+    <p><strong>Santino Gumpal</strong></p>
+    <a href="https://www.facebook.com/share/1Cqx4Nsr72/">Facebook</a>
+    `;
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>

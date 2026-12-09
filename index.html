@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+header, footer {
+  background: brown;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+header img {width: 200px;
+height: 250px
+}
+
+/* TOP NAVIGATION */
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: gold;
+}
+
+li {
+  float: left;
+}
+
+li a, .dropbtn {
+  display: inline-block;
+  color: red;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+  background-color: lightgreen;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: yellow;
+  min-width: 250px;
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: red;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+}
+
+.dropdown-content a:hover {
+  background-color: lightgreen;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  align-items: stretch;
+  min-height: 400px;
+  background: white;
+}
+
+/* SIDEBAR */
+nav.sidebar {
+  width: 200px;
+  background: #e6e6e6;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+nav.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav.sidebar li {
+  float: none;
+  margin-bottom: 12px;
+}
+
+nav.sidebar a {
+  text-decoration: none;
+  color: red;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  padding: 12px;
+}
+
+nav.sidebar a:hover {
+  background-color: lightgreen;
+}
+
+/* MAIN CONTENT */
+main#content {
+  flex: 1;
+  padding: 20px;
+  background: #f8f8f8;
+  overflow-y: auto;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="j.jpg">
+<h2>Aldrich Jhayke M. Martisano</h2>
+<h2>SDIHS</h2>
+<h4>Santo Domingo Integrated High School</h4>
+<p>Batang Santo likas na pogi at mabait!</p>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul>
+<li><a href="https://depedsantarosa.ph/">Home</a></li>
+
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Term 1</a>
+<div class="dropdown-content">
+<a href="#">Activity 1</a>
+<a href="#">Activity 2</a>
+<a href="#">Activity 3</a>
+<a href="#">Activity 4</a>
+<a href="#">Activity 5</a>
+<a href="#">Activity #</a>
+</div>
+</li>
+
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Term 2</a>
+<div class="dropdown-content">
+<a href="mission vision.html">Activity 1 - Working with Elements</a>
+<a href="attributes.html">Activity 2 - Working with Attributes</a>
+<a href="image.html">Activity 3 - Images</a>
+<a href="assignment.html">Activity 3 - Pictures</a>
+<a href="border.html">Activity 4 - Borders</a>
+<a href="link.html">Activity 5 - Links</a>
+<a href="buttons.html">Activity 6 - Buttons</a>
+<a href="List.html">Activity 7 - List</a>
+<a href="tibol.html">Activity 8 - Table</a>
+<a href="alignment.html">Activity 9 - Alignment</a>
+<a href="animation.html">Activity 10 - Animation</a>
+<a href="transition.html">Activity 10 - Transition</a>
+<a href="#">Activity 11 - KALAKALAN</a>
+<a href="#">Activity 12 - Scratch</a>
+<a href="PT1.html">Performance Task</a>
+<a href="group.html">Group Project - Instructional Website</a>
+</div>
+</li>
+
+
+<li>
+    <a href="javascript:void(0)" onclick="loadContent('goodbye')">Term 3</a>
+  </li>
+
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">About</a>
+<div class="dropdown-content">
+<a href="assignment.html">About Me</a>
+</div>
+</li>
+</ul>
+
+<!-- SIDEBAR AND MAIN CONTENT -->
+<div class="container">
+
+<nav class="sidebar">
+<ul>
+<li><a onclick="loadContent('home')">Content</a></li>
+<li><a onclick="loadContent('info1')">Objectives</a></li>
+<li><a onclick="loadContent('info2')">Legal Basics</a></li>
+<li><a onclick="loadContent('info3')">References</a></li>
+</ul>
+</nav>
+
+<main id="content">
+<h2>Welcome SDIHS!</h2>
+<p>
+Batang Santo likas na mabait, matalino, at aktibo!
+<br><br>
+School for talented students.
+<br><br>
+10 - Makiling
+</p>
+</main>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>&copy; SDIHS - Grade 10 - Makiling</p>
+<p>&copy; Aldrich Jhayke M. Martisano</p>
+</footer>
+
+<script>
+function loadContent(section) {
+    const content = document.getElementById('content');
+
+    if (section === 'home') {
+        content.innerHTML = `
+<h2>School Profile</h2>
+<h3>Mission</h3>
+<p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where:
+
+Students learn in a child-friendly, gender sensitive, safe and motivating environment.
+
+Teachers facilitate learning and constantly nurture every learner.
+
+Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen.
+
+Family, community and other stakeholders are actively engaged and share responsibility for developing lifelong learners.
+
+Vision
+
+</p>
+`;
+    } else if (section === 'info1') {
+        content.innerHTML = `
+<h2>Vision</h2>
+<p>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation. As a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders.</p>
+`;
+    } else if (section === 'info2') {
+        content.innerHTML = `
+<h2>Core Values</h2>
+<p>Maka-Diyos<p>
+<p>Maka-tao<p>
+<p>Makakalikasan<p>
+<p>Makabansa<p></p>
+`;
+    } else if (section === 'info3') {
+        content.innerHTML = `
+<h2>Philosophy</h2>
+<p>Philosophy</p>
+<p>The philosophies shape the principles that guide teaching and learning in the Philippines' education system.</p>
+<p>Perennialism</p>
+<p>Progressivism</p>
+<p>Reconstructionism</p>
+<p>Existentialism</p>
+<p>Pragmatism</p>
+<p>Rationalism</p>
+<p>Utilitarianism</p>
+<p>Empiricism</p></p>
+ `;
+
+  } else if (section === 'goodbye') {
+
+    content.innerHTML = `
+      <marquee scrollamount="3">
+        <h1>Goodbye</h1>
+      </marquee>
+    `;
+
+  }
+
+}
+</script>
+</body>
+</html>
